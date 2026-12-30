@@ -17,10 +17,17 @@
     const style = document.createElement("style");
     style.id = "shared-nav-style";
     style.textContent = `
+      /* Ép toàn bộ body/html không có khoảng hở thừa ở đầu trang */
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
       .site-header-wrapper {
         width: 100%;
         background-color: transparent;
         border-bottom: 1px solid rgba(0, 230, 220, 0.25);
+        margin-top: 0 !important;
         margin-bottom: 24px;
         box-sizing: border-box;
       }
@@ -76,7 +83,6 @@
         right: 0;
         top: calc(100% + 6px);
         background-color: #08083a;
-        /* Tăng min-width lên để đủ chỗ cho chuỗi dài nhất */
         min-width: 180px;
         border: 1px solid #00e6dc;
         border-radius: 5px;
@@ -94,8 +100,7 @@
         text-decoration: none;
         display: block;
         font-size: 12px;
-        /* Ngăn chữ bị ngắt dòng */
-        white-space: nowrap; 
+        white-space: nowrap;
         border-bottom: 1px solid rgba(0, 230, 220, 0.15);
       }
       .site-header .dropdown-menu a:last-child {
