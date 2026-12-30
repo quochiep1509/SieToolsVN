@@ -13,22 +13,23 @@
       gtag('config', 'G-GZBQWMP0G3');
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3149256994793879" crossorigin="anonymous"></script>
-
     <base target="_top">
     <style>
       @import url('https://fonts.googleapis.com/css?family=Comfortaa&display=swap');
       
       body {
         background-color: #000028;
-        margin: 20px;
+        margin: 0; /* ĐÃ SỬA: Ép body sát lề trên để header chuẩn như Siebot */
         font-family: 'Comfortaa', sans-serif;
         color: white;
         line-height: 1.5;
       }
-
+      /* Thêm class bọc nội dung để giữ khoảng cách 20px xung quanh như cũ */
+      .page-content {
+        padding: 20px;
+      }
       a { color: #00e6dc; text-decoration: none; }
       a:hover { text-decoration: underline; }
-
       textarea {
         font-family: 'Comfortaa', sans-serif;
         width: 100%;
@@ -37,274 +38,252 @@
         background-color: #f0f0f0;
         box-sizing: border-box;
       }
-
- /* CSS cho hệ thống bảng chia cột kết quả */
-.tables-container {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr 1.1fr 1.5fr 1.5fr 0.9fr 1.4fr;
-  width: 100%;
-  margin-top: 20px;
-  box-sizing: border-box;
-  overflow-x: hidden;
-}
-
-.column-table {
-  width: 100%;
-  min-width: 0;
-  table-layout: fixed;
-  border-collapse: collapse;
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.column-table th,
-.column-table td {
-  border-top: 1px solid #00FFb9;
-  border-bottom: 1px solid #00FFb9;
-  border-left: 1px solid #00FFb9;
-  border-right: none;
-  text-align: center;
-  padding: 8px 5px;
-  font-size: 12px;
-  box-sizing: border-box;
-  overflow-wrap: anywhere;
-  word-break: normal;
-  vertical-align: middle;
-}
-
-/* Giữ border ngoài cùng bên phải */
-.column-table:last-child th,
-.column-table:last-child td {
-  border-right: 1px solid #00FFb9;
-}
-
-.column-table th {
-  background-color: rgba(0, 230, 220, 0.2);
-  color: #00e6dc;
-  min-height: 52px;
-}
-
-.column-table tbody tr:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-/* Style cho bảng Input & Options phía trên */
-.options-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: none;
-}
-
-.options-table td {
-  border: none;
-  text-align: left;
-  background: none;
-  height: auto;
-  padding: 5px;
-}
-
-.row-border td {
-  border-bottom: 1px solid rgba(0, 230, 220, 0.3);
-  padding: 12px 5px;
-}
-
-.option-group-title {
-  color: #00e6dc;
-  font-weight: bold;
-  width: 140px;
-}
-
-details {
-  background: rgba(255, 255, 255, 0.1);
-  padding: 10px;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-bottom: 20px;
-}
-
-summary { font-weight: bold; color: #00ffba; }
-
-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  color: black;
-  border-radius: 5px;
-  padding: 0 20px;
-  font-size: 14px;
-  transition-duration: 0.4s;
-  cursor: pointer;
-  height: 38px;
-  background: linear-gradient(to right, #00e6dc 0%, #00ffba 100%);
-  font-family: 'Comfortaa', sans-serif;
-  margin: 10px 0;
-}
-
-button:hover {
-  background: linear-gradient(to right, #C5FFEF 0%, #C5FFEF 100%);
-  box-shadow: 0 0 10px rgba(0, 230, 220, 0.5);
-}
-
-button:disabled {
-  background: #8F9896;
-  color: #616765;
-  cursor: not-allowed;
-}
-
-input[type="checkbox"], input[type="radio"] {
-  accent-color: #00ffba;
-  margin-right: 5px;
-  cursor: pointer;
-}
-
-label {
-  margin-right: 15px;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-.result-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 30px;
-}
+      /* CSS cho hệ thống bảng chia cột kết quả */
+      .tables-container {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr 1.1fr 1.5fr 1.5fr 0.9fr 1.4fr;
+        width: 100%;
+        margin-top: 20px;
+        box-sizing: border-box;
+        overflow-x: hidden;
+      }
+      .column-table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+        border-collapse: collapse;
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+      .column-table th,
+      .column-table td {
+        border-top: 1px solid #00FFb9;
+        border-bottom: 1px solid #00FFb9;
+        border-left: 1px solid #00FFb9;
+        border-right: none;
+        text-align: center;
+        padding: 8px 5px;
+        font-size: 12px;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        vertical-align: middle;
+      }
+      .column-table:last-child th,
+      .column-table:last-child td {
+        border-right: 1px solid #00FFb9;
+      }
+      .column-table th {
+        background-color: rgba(0, 230, 220, 0.2);
+        color: #00e6dc;
+        min-height: 52px;
+      }
+      .column-table tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+      .options-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: none;
+      }
+      .options-table td {
+        border: none;
+        text-align: left;
+        background: none;
+        height: auto;
+        padding: 5px;
+      }
+      .row-border td {
+        border-bottom: 1px solid rgba(0, 230, 220, 0.3);
+        padding: 12px 5px;
+      }
+      .option-group-title {
+        color: #00e6dc;
+        font-weight: bold;
+        width: 140px;
+      }
+      details {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-bottom: 20px;
+      }
+      summary { font-weight: bold; color: #00ffba; }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        color: black;
+        border-radius: 5px;
+        padding: 0 20px;
+        font-size: 14px;
+        transition-duration: 0.4s;
+        cursor: pointer;
+        height: 38px;
+        background: linear-gradient(to right, #00e6dc 0%, #00ffba 100%);
+        font-family: 'Comfortaa', sans-serif;
+        margin: 10px 0;
+      }
+      button:hover {
+        background: linear-gradient(to right, #C5FFEF 0%, #C5FFEF 100%);
+        box-shadow: 0 0 10px rgba(0, 230, 220, 0.5);
+      }
+      button:disabled {
+        background: #8F9896;
+        color: #616765;
+        cursor: not-allowed;
+      }
+      input[type="checkbox"], input[type="radio"] {
+        accent-color: #00ffba;
+        margin-right: 5px;
+        cursor: pointer;
+      }
+      label {
+        margin-right: 15px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 30px;
+      }
     </style>
   </head>
   <body>
+    <!-- Header chung -->
     <div id="site-header-mount"></div>
-    <script src="../nav.js"></script>
-    <h1>Quick reference for CB</h1>
-    <p style="font-size: 0.9em; color: #ccc;">This web app helps find electrical CB with common specifications.</p>
-
-    <div style="display: flex; gap: 30px; font-family: 'Comfortaa', sans-serif; line-height: 1.6; color: #ffffff; border: 1px solid #444; padding: 25px; border-radius: 10px; background-color: transparent;">
-      <div style="flex: 1; padding-right: 15px; border-right: 1px solid #444;">
-        <h3 style="margin-top: 0; color: #00e6dc; border-bottom: 1px solid #444; padding-bottom: 10px;">How to use</h3>
-        <div style="font-size: 0.9em; color: #ececec;">
-          <p><strong style="color: #ffffff;">For circuit breaker:</strong>
-            <br>• ACB 4P 1250A 85kA fix
-            <br>• ACB 85kA fix 4P 1250A
-            <br>• ACB 3P 4567A 89kA
-            <br>• Shunt trip for 3WT
-            <br>• Motorise for 3WL ...
-          </p>
-          <p><strong style="color: #ffffff;">For capacitor contactor:</strong> 
-            <br>Must have"kVAr" (e.g., 50kVAr)
-          </p>
-          <p><strong style="color: #ffffff;">For motor CB:</strong> 
-            <br>Must have "motor CB"(e.g., Motor CB 0.32A)
-          </p>
+    <script src="./nav.js"></script>
+    <!-- Toàn bộ nội dung trang được bọc trong div này để tạo khoảng lề 20px -->
+    <div class="page-content">
+      <h1>Quick reference for CB</h1>
+      <p style="font-size: 0.9em; color: #ccc;">This web app helps find electrical CB with common specifications.</p>
+      <div style="display: flex; gap: 30px; font-family: 'Comfortaa', sans-serif; line-height: 1.6; color: #ffffff; border: 1px solid #444; padding: 25px; border-radius: 10px; background-color: transparent;">
+        <div style="flex: 1; padding-right: 15px; border-right: 1px solid #444;">
+          <h3 style="margin-top: 0; color: #00e6dc; border-bottom: 1px solid #444; padding-bottom: 10px;">How to use</h3>
+          <div style="font-size: 0.9em; color: #ececec;">
+            <p><strong style="color: #ffffff;">For circuit breaker:</strong>
+              <br>• ACB 4P 1250A 85kA fix
+              <br>• ACB 85kA fix 4P 1250A
+              <br>• ACB 3P 4567A 89kA
+              <br>• Shunt trip for 3WT
+              <br>• Motorise for 3WL ...
+            </p>
+            <p><strong style="color: #ffffff;">For capacitor contactor:</strong> 
+              <br>Must have"kVAr" (e.g., 50kVAr)
+            </p>
+            <p><strong style="color: #ffffff;">For motor CB:</strong> 
+              <br>Must have "motor CB"(e.g., Motor CB 0.32A)
+            </p>
+          </div>
+        </div>
+        <div style="flex: 1; padding-left: 15px;">
+          <h3 style="margin-top: 0; color: #00e6dc; border-bottom: 1px solid #444; padding-bottom: 10px;">Reminder about Siemens product series:</h3>
+          <div style="font-size: 0.9em; color: #ececec;">
+            <p>
+              <br>• ACB: 3WA, 3WT, 3WJ
+              <br>• MCCB: 3VA, 3VM, 3VJ
+              <br>• MCB: 5SY, 5SL, 5TJ
+              <br>• Motor CB: 3RV, 3MV
+              <br>• Contactor: 3RT, 3MT
+              <br>• Overload relay: 3RU, 3MU
+            </p>
+          </div>
         </div>
       </div>
-
-      <div style="flex: 1; padding-left: 15px;">
-        <h3 style="margin-top: 0; color: #00e6dc; border-bottom: 1px solid #444; padding-bottom: 10px;">Reminder about Siemens product series:</h3>
-        <div style="font-size: 0.9em; color: #ececec;">
-          <p>
-            <br>• ACB: 3WA, 3WT, 3WJ
-            <br>• MCCB: 3VA, 3VM, 3VJ
-            <br>• MCB: 5SY, 5SL, 5TJ
-            <br>• Motor CB: 3RV, 3MV
-            <br>• Contactor: 3RT, 3MT
-            <br>• Overload relay: 3RU, 3MU
-          </p>
-        </div>
+      <p>Input Selection</p>
+      
+      <table class="options-table">
+        <tr>
+          <td width="40%" style="vertical-align: top;">
+            <textarea id="input" rows="15" placeholder="Enter specifications here (one per line)..."></textarea>
+            <br>
+            <button id="submit_btn">Submit</button>
+            <button id="clear_btn" style="background: #444; color: white; margin-left: 10px;">Clear Settings</button>
+          </td>
+          <td style="vertical-align: top; padding-left: 30px;">
+            <table class="options-table">
+              <tr class="row-border">
+                <td class="option-group-title">General</td>
+                <td>
+                  <input type="checkbox" id="eu_origin"><label for="eu_origin">EU origin</label>
+                </td>
+              </tr>
+              <tr class="row-border">
+                <td class="option-group-title">ACB Options</td>
+                <td>
+                  <input type="checkbox" id="motor"><label for="motor">Motor</label>
+                  <input type="checkbox" id="opening"><label for="opening">Opening</label>
+                  <input type="checkbox" id="closing"><label for="closing">Closing</label>
+                  <input type="checkbox" id="Undervoltage"><label for="Undervoltage">Undervoltage</label>
+                  <input type="checkbox" id="Interlock"><label for="Interlock">Interlock</label>
+                  <br>
+                  <input type="checkbox" id="ModbusRTU"><label for="ModbusRTU">ModbusRTU</label>
+                  <input type="checkbox" id="LSING"><label for="LSING">LSING</label>
+                </td>
+              </tr>
+              <tr class="row-border">
+                <td class="option-group-title">MCCB</td>
+                <td>
+                  <span style="font-size: 12px; color: #00e6dc; margin-right: 10px;">ADJ:</span>
+                  <input type="radio" name="ADJ" id="noADJ" value="noADJ" checked><label for="noADJ">None</label>
+                  <input type="radio" name="ADJ" id="ADJ8" value="ADJ8"><label for="ADJ8">0.8In</label>
+                  <input type="radio" name="ADJ" id="ADJ7" value="ADJ7"><label for="ADJ7">0.7In</label>
+                  <input type="radio" name="ADJ" id="ADJ4" value="ADJ4"><label for="ADJ4">0.4In</label>
+                  <br>
+                  <input type="checkbox" id="IcsequalIcu"><label for="IcsequalIcu">Ics=100%Icu</label>
+                  <input type="checkbox" id="ETU"><label for="ETU">ETU</label>
+                </td>
+              </tr>
+              <tr>
+                <td class="option-group-title">MCB</td>
+                <td>
+                  <input type="checkbox" id="iec60947"><label for="iec60947">IEC 60947</label>
+                  <input type="checkbox" id="iec60898"><label for="iec60898">IEC 60898</label>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+      <div class="result-header">
+        <h1>Result</h1>
+        <div><button onclick="download_excel()">Download Excel</button></div>
+      </div>
+      <div class="tables-container">
+        <table class="column-table" id="col_input">
+          <thead><tr><th>Input</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <table class="column-table" id="col_code">
+          <thead><tr><th>Standard Code</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <table class="column-table" id="col_desc">
+          <thead><tr><th>Description</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <table class="column-table" id="col_code2">
+          <thead><tr><th>Recommended Code</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <table class="column-table" id="col_desc2">
+          <thead><tr><th>Description</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <table class="column-table" id="col_price">
+          <thead><tr><th>Listprice of standard code (VND)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <table class="column-table" id="col_remark">
+          <thead><tr><th>Remark</th></tr></thead>
+          <tbody></tbody>
+        </table>
       </div>
     </div>
-
-    <p>Input Selection</p>
-    
-    <table class="options-table">
-      <tr>
-        <td width="40%" style="vertical-align: top;">
-          <textarea id="input" rows="15" placeholder="Enter specifications here (one per line)..."></textarea>
-          <br>
-          <button id="submit_btn">Submit</button>
-          <button id="clear_btn" style="background: #444; color: white; margin-left: 10px;">Clear Settings</button>
-        </td>
-
-        <td style="vertical-align: top; padding-left: 30px;">
-          <table class="options-table">
-            <tr class="row-border">
-              <td class="option-group-title">General</td>
-              <td>
-                <input type="checkbox" id="eu_origin"><label for="eu_origin">EU origin</label>
-              </td>
-            </tr>
-            <tr class="row-border">
-              <td class="option-group-title">ACB Options</td>
-              <td>
-                <input type="checkbox" id="motor"><label for="motor">Motor</label>
-                <input type="checkbox" id="opening"><label for="opening">Opening</label>
-                <input type="checkbox" id="closing"><label for="closing">Closing</label>
-                <input type="checkbox" id="Undervoltage"><label for="Undervoltage">Undervoltage</label>
-                <input type="checkbox" id="Interlock"><label for="Interlock">Interlock</label>
-                <br>
-                <input type="checkbox" id="ModbusRTU"><label for="ModbusRTU">ModbusRTU</label>
-                <input type="checkbox" id="LSING"><label for="LSING">LSING</label>
-              </td>
-            </tr>
-            <tr class="row-border">
-              <td class="option-group-title">MCCB</td>
-              <td>
-                <span style="font-size: 12px; color: #00e6dc; margin-right: 10px;">ADJ:</span>
-                <input type="radio" name="ADJ" id="noADJ" value="noADJ" checked><label for="noADJ">None</label>
-                <input type="radio" name="ADJ" id="ADJ8" value="ADJ8"><label for="ADJ8">0.8In</label>
-                <input type="radio" name="ADJ" id="ADJ7" value="ADJ7"><label for="ADJ7">0.7In</label>
-                <input type="radio" name="ADJ" id="ADJ4" value="ADJ4"><label for="ADJ4">0.4In</label>
-                <br>
-                <input type="checkbox" id="IcsequalIcu"><label for="IcsequalIcu">Ics=100%Icu</label>
-                <input type="checkbox" id="ETU"><label for="ETU">ETU</label>
-              </td>
-            </tr>
-            <tr>
-              <td class="option-group-title">MCB</td>
-              <td>
-                <input type="checkbox" id="iec60947"><label for="iec60947">IEC 60947</label>
-                <input type="checkbox" id="iec60898"><label for="iec60898">IEC 60898</label>
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>
-
-    <div class="result-header">
-      <h1>Result</h1>
-      <div><button onclick="download_excel()">Download Excel</button></div>
-    </div>
-
-    <div class="tables-container">
-      <table class="column-table" id="col_input">
-        <thead><tr><th>Input</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <table class="column-table" id="col_code">
-        <thead><tr><th>Standard Code</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <table class="column-table" id="col_desc">
-        <thead><tr><th>Description</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <table class="column-table" id="col_code2">
-        <thead><tr><th>Recommended Code</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <table class="column-table" id="col_desc2">
-        <thead><tr><th>Description</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <table class="column-table" id="col_price">
-        <thead><tr><th>Listprice of standard code (VND)</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <table class="column-table" id="col_remark">
-        <thead><tr><th>Remark</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-
+    <!-- Kết thúc phần nội dung -->
     <script>
       const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxvYvPRbRcs27fXTsBE5NLDNnYJgmW-pMTgR7s-5xt_OpWLv43jmzpGsvZukCp6w-kqRw/exec";
       window.addEventListener("DOMContentLoaded", function () {
@@ -328,14 +307,11 @@ label {
         }
         return data.result;
       }
-
       async function submitData() {
         var btn = document.getElementById("submit_btn");
         btn.disabled = true;
         btn.innerText = "Processing...";
-
         let inputValue = document.getElementById("input").value;
-
         const options = [
           {id: "eu_origin", val: "eu_origin"}, {id: "motor", val: "motor"},
           {id: "opening", val: "opening"}, {id: "closing", val: "closing"},
@@ -344,18 +320,15 @@ label {
           {id: "IcsequalIcu", val: "IcsequalIcu"}, {id: "ETU", val: "ETU"},
           {id: "iec60947", val: "IEC60947"}, {id: "iec60898", val: "IEC60898"}
         ];
-
         options.forEach(opt => {
           inputValue += "\n" + (document.getElementById(opt.id).checked ? opt.val : "no_option");
         });
-
         const radios = document.getElementsByName("ADJ");
         let adjValue = "noADJ";
         for (const radio of radios) {
           if (radio.checked) { adjValue = radio.value; break; }
         }
         inputValue += "\n" + adjValue;
-
         try {
           const result = await postToGas({
             action: "quickRef",
@@ -366,11 +339,9 @@ label {
           onFailure(err && err.message ? err.message : err);
         }
       }
-
       function onSuccess(Result) {
         document.getElementById("submit_btn").disabled = false;
         document.getElementById("submit_btn").innerText = "Submit";
-
         const bodies = {
           input: document.querySelector("#col_input tbody"),
           code: document.querySelector("#col_code tbody"),
@@ -380,18 +351,14 @@ label {
           price: document.querySelector("#col_price tbody"),
           remark: document.querySelector("#col_remark tbody")
         };
-
         Object.values(bodies).forEach(b => b.innerHTML = "");
-
         for (var i = 0; i < (Result || []).length; i++) {
           var cell_Result = String(Result[i]).split("!@");
-
           bodies.input.insertRow(-1).insertCell(0).innerText = cell_Result[0] || "";
           bodies.code.insertRow(-1).insertCell(0).innerHTML = `<strong>${cell_Result[1] || ""}</strong>`;
           bodies.desc.insertRow(-1).insertCell(0).innerText = cell_Result[2] || "";
           bodies.code2.insertRow(-1).insertCell(0).innerHTML = `<strong>${cell_Result[3] || ""}</strong>`;
           bodies.desc2.insertRow(-1).insertCell(0).innerText = cell_Result[4] || "";
-
           var rawPrice = cell_Result[5] ? cell_Result[5].toString().trim() : "";
           var priceNum = Number(rawPrice);
           var displayPrice;
@@ -401,83 +368,70 @@ label {
             displayPrice = rawPrice || "0";
           }
           bodies.price.insertRow(-1).insertCell(0).innerText = displayPrice;
-
           var remarkCell = bodies.remark.insertRow(-1).insertCell(0);
           remarkCell.innerHTML = (cell_Result[6] || "").replace(/\n/g, '<br>');
         }
         setTimeout(syncRowHeights, 50);
       }
-
       function onFailure(error) {
         document.getElementById("submit_btn").disabled = false;
         document.getElementById("submit_btn").innerText = "Submit";
         alert("Error: " + error);
       }
-
       document.getElementById("submit_btn").addEventListener("click", submitData);
       document.getElementById("clear_btn").addEventListener("click", () => {
         document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
         document.getElementById("noADJ").checked = true;
       });
-
       function syncRowHeights() {
-  const tables = ["col_input", "col_code", "col_desc", "col_code2", "col_desc2", "col_price", "col_remark"];
-
-  // 1. Đồng bộ chiều cao header (chỉ giữa các th với nhau)
-  let maxHeaderHeight = 0;
-  tables.forEach(tableId => {
-    const th = document.querySelector(`#${tableId} thead th`);
-    if (th) {
-      th.style.height = "auto";
-      if (th.offsetHeight > maxHeaderHeight) {
-        maxHeaderHeight = th.offsetHeight;
+        const tables = ["col_input", "col_code", "col_desc", "col_code2", "col_desc2", "col_price", "col_remark"];
+        let maxHeaderHeight = 0;
+        tables.forEach(tableId => {
+          const th = document.querySelector(`#${tableId} thead th`);
+          if (th) {
+            th.style.height = "auto";
+            if (th.offsetHeight > maxHeaderHeight) {
+              maxHeaderHeight = th.offsetHeight;
+            }
+          }
+        });
+        tables.forEach(tableId => {
+          const th = document.querySelector(`#${tableId} thead th`);
+          if (th) th.style.height = maxHeaderHeight + "px";
+        });
+        let maxRowsCount = 0;
+        tables.forEach(tableId => {
+          const tbody = document.querySelector(`#${tableId} tbody`);
+          if (tbody && tbody.rows.length > maxRowsCount) {
+            maxRowsCount = tbody.rows.length;
+          }
+        });
+        for (let i = 0; i < maxRowsCount; i++) {
+          let maxHeight = 0;
+          tables.forEach(tableId => {
+            const cell = document.querySelector(`#${tableId} tbody`)?.rows[i]?.cells[0];
+            if (cell) {
+              cell.style.height = "auto";
+              if (cell.offsetHeight > maxHeight) maxHeight = cell.offsetHeight;
+            }
+          });
+          if (maxHeight < 65) maxHeight = 65;
+          tables.forEach(tableId => {
+            const cell = document.querySelector(`#${tableId} tbody`)?.rows[i]?.cells[0];
+            if (cell) cell.style.height = maxHeight + "px";
+          });
+        }
       }
-    }
-  });
-  tables.forEach(tableId => {
-    const th = document.querySelector(`#${tableId} thead th`);
-    if (th) th.style.height = maxHeaderHeight + "px";
-  });
-
-  // 2. Đồng bộ từng hàng tbody
-  let maxRowsCount = 0;
-  tables.forEach(tableId => {
-    const tbody = document.querySelector(`#${tableId} tbody`);
-    if (tbody && tbody.rows.length > maxRowsCount) {
-      maxRowsCount = tbody.rows.length;
-    }
-  });
-
-  for (let i = 0; i < maxRowsCount; i++) {
-    let maxHeight = 0;
-    tables.forEach(tableId => {
-      const cell = document.querySelector(`#${tableId} tbody`)?.rows[i]?.cells[0];
-      if (cell) {
-        cell.style.height = "auto";
-        if (cell.offsetHeight > maxHeight) maxHeight = cell.offsetHeight;
-      }
-    });
-    if (maxHeight < 65) maxHeight = 65;
-    tables.forEach(tableId => {
-      const cell = document.querySelector(`#${tableId} tbody`)?.rows[i]?.cells[0];
-      if (cell) cell.style.height = maxHeight + "px";
-    });
-  }
-}
-
       function download_excel() {
         const filename = `Siemens Order Codes_${new Date().toISOString().replace(/[:.]/g, '-')}`;
         const workbook = XLSX.utils.book_new();
         const tables = document.querySelectorAll('.tables-container table');
-
         if (tables.length === 0 || tables[0].rows.length <= 1) {
           alert("No data available to download. Please submit a code first.");
           return;
         }
-
         let combinedData = [];
         const rowCount = tables[0].rows.length;
-
         for (let i = 0; i < rowCount; i++) {
           let rowData = [];
           tables.forEach(table => {
@@ -487,7 +441,6 @@ label {
           });
           combinedData.push(rowData);
         }
-
         const worksheet = XLSX.utils.aoa_to_sheet(combinedData);
         XLSX.utils.book_append_sheet(workbook, worksheet, "Results");
         XLSX.writeFile(workbook, `${filename}.xlsx`);
