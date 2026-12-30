@@ -41,9 +41,16 @@
       /* CSS cho hệ thống bảng chia cột kết quả */
       .tables-container {
         display: flex;
+        align-items: stretch;
         width: 100%;
         margin-top: 20px;
         padding-left: 2px;
+      }
+      
+      .column-table thead,
+      .column-table thead tr,
+      .column-table thead th {
+        height: 100%;
       }
 
       .column-table {
@@ -306,7 +313,9 @@
 
     <script>
       const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxvYvPRbRcs27fXTsBE5NLDNnYJgmW-pMTgR7s-5xt_OpWLv43jmzpGsvZukCp6w-kqRw/exec";
-
+      window.addEventListener("DOMContentLoaded", function () {
+        syncRowHeights();
+      });
       async function postToGas(payload) {
         const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
@@ -423,7 +432,10 @@
         let maxHeaderHeight = 0;
         tables.forEach(tableId => {
           const th = document.querySelector(`#${tableId} thead th`);
-          if (th) th.style.height = 'auto';
+          if (th) {
+            th.style.height = 'auto';
+            th.style.verticalAlign = 'middle';
+          }
         });
         tables.forEach(tableId => {
           const th = document.querySelector(`#${tableId} thead th`);
