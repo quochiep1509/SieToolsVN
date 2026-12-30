@@ -38,62 +38,73 @@
         box-sizing: border-box;
       }
 
-      /* CSS cho hệ thống bảng chia cột kết quả */
-      .tables-container {
-        display: flex;
-        align-items: stretch;
-        width: 100%;
-        margin-top: 20px;
-        padding-left: 2px;
-      }
-      
-      .column-table thead,
-      .column-table thead tr,
-      .column-table thead th {
-        height: 100%;
-      }
+   /* CSS cho hệ thống bảng chia cột kết quả */
+.tables-container {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  margin-top: 20px;
+  padding-left: 1px;
+  overflow-x: auto; /* Tránh vỡ layout nếu tổng min-width vượt màn hình */
+}
 
-      .column-table {
-        border-collapse: collapse;
-        background-color: rgba(255, 255, 255, 0.05);
-        flex-grow: 1;
-      }
+.column-table {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  background-color: rgba(255, 255, 255, 0.05);
+}
 
-      .column-table + .column-table {
-        margin-left: -1px;
-      }
+.column-table + .column-table {
+  margin-left: -1px; /* Gộp viền dọc giữa các cột */
+}
 
-      /* Tỉ lệ độ rộng các cột */
-      #col_input { flex-grow: 1; min-width: 120px; }
-      #col_code  { flex-grow: 1; min-width: 150px; }
-      #col_code2 { flex-grow: 1; min-width: 150px; }
-      #col_desc  { flex-grow: 1.5; min-width: 250px; }
-      #col_desc2 { flex-grow: 1.5; min-width: 250px; }
-      #col_price { flex-grow: 1; min-width: 100px; }
-      #col_remark{ flex-grow: 2; min-width: 180px; }
+.column-table thead,
+.column-table tbody {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
 
-      .column-table th, .column-table td {
-        border: 1px solid #00FFb9;
-        text-align: center;
-        padding: 10px 8px;
-        font-size: 13px;
-        box-sizing: border-box;
-        word-break: break-word;
-      }
+.column-table thead {
+  flex: 0 0 auto;
+}
 
-      .column-table th {
-        background-color: rgba(0, 230, 220, 0.2);
-        color: #00e6dc;
-        height: auto;
-      }
+.column-table tbody {
+  flex: 1 1 auto;
+}
 
-      .column-table tbody tr {
-        min-height: 65px;
-      }
+.column-table th,
+.column-table td {
+  border: 1px solid #00FFb9;
+  text-align: center;
+  padding: 10px 8px;
+  font-size: 13px;
+  box-sizing: border-box;
+  word-break: break-word;
+  vertical-align: middle;
+}
 
-      .column-table tr:hover {
-        background-color: rgba(255, 255, 255, 0.08);
-      }
+.column-table th {
+  background-color: rgba(0, 230, 220, 0.2);
+  color: #00e6dc;
+  min-height: 52px;
+  height: auto;
+}
+
+.column-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Tỉ lệ độ rộng các cột */
+#col_input  { flex: 1 1 0;   min-width: 120px; }
+#col_code   { flex: 1 1 0;   min-width: 150px; }
+#col_code2  { flex: 1 1 0;   min-width: 150px; }
+#col_desc   { flex: 1.5 1 0; min-width: 220px; }
+#col_desc2  { flex: 1.5 1 0; min-width: 220px; }
+#col_price  { flex: 1 1 0;   min-width: 110px; }
+#col_remark { flex: 2 1 0;   min-width: 180px; }
 
       /* Style cho bảng Input & Options phía trên */
       .options-table { 
@@ -427,61 +438,49 @@
       });
 
       function syncRowHeights() {
-        const tables = ["col_input", "col_code", "col_desc", "col_code2", "col_desc2", "col_price", "col_remark"];
+  const tables = ["col_input", "col_code", "col_desc", "col_code2", "col_desc2", "col_price", "col_remark"];
 
-        let maxHeaderHeight = 0;
-        tables.forEach(tableId => {
-          const th = document.querySelector(`#${tableId} thead th`);
-          if (th) {
-            th.style.height = 'auto';
-            th.style.verticalAlign = 'middle';
-          }
-        });
-        tables.forEach(tableId => {
-          const th = document.querySelector(`#${tableId} thead th`);
-          if (th && th.offsetHeight > maxHeaderHeight) {
-            maxHeaderHeight = th.offsetHeight;
-          }
-        });
-        tables.forEach(tableId => {
-          const th = document.querySelector(`#${tableId} thead th`);
-          if (th) th.style.height = maxHeaderHeight + "px";
-        });
-
-        let maxRowsCount = 0;
-        tables.forEach(tableId => {
-          const table = document.querySelector(`#${tableId} tbody`);
-          if (table && table.rows.length > maxRowsCount) {
-            maxRowsCount = table.rows.length;
-          }
-        });
-
-        for (let i = 0; i < maxRowsCount; i++) {
-          let maxHeight = 0;
-          tables.forEach(tableId => {
-            const table = document.querySelector(`#${tableId} tbody`);
-            if (table && table.rows[i] && table.rows[i].cells[0]) {
-              table.rows[i].cells[0].style.height = 'auto';
-            }
-          });
-          tables.forEach(tableId => {
-            const table = document.querySelector(`#${tableId} tbody`);
-            if (table && table.rows[i] && table.rows[i].cells[0]) {
-              const currentHeight = table.rows[i].cells[0].offsetHeight;
-              if (currentHeight > maxHeight) {
-                maxHeight = currentHeight;
-              }
-            }
-          });
-          if (maxHeight < 65) maxHeight = 65;
-          tables.forEach(tableId => {
-            const table = document.querySelector(`#${tableId} tbody`);
-            if (table && table.rows[i] && table.rows[i].cells[0]) {
-              table.rows[i].cells[0].style.height = maxHeight + "px";
-            }
-          });
-        }
+  // 1. Đồng bộ chiều cao header (chỉ giữa các th với nhau)
+  let maxHeaderHeight = 0;
+  tables.forEach(tableId => {
+    const th = document.querySelector(`#${tableId} thead th`);
+    if (th) {
+      th.style.height = "auto";
+      if (th.offsetHeight > maxHeaderHeight) {
+        maxHeaderHeight = th.offsetHeight;
       }
+    }
+  });
+  tables.forEach(tableId => {
+    const th = document.querySelector(`#${tableId} thead th`);
+    if (th) th.style.height = maxHeaderHeight + "px";
+  });
+
+  // 2. Đồng bộ từng hàng tbody
+  let maxRowsCount = 0;
+  tables.forEach(tableId => {
+    const tbody = document.querySelector(`#${tableId} tbody`);
+    if (tbody && tbody.rows.length > maxRowsCount) {
+      maxRowsCount = tbody.rows.length;
+    }
+  });
+
+  for (let i = 0; i < maxRowsCount; i++) {
+    let maxHeight = 0;
+    tables.forEach(tableId => {
+      const cell = document.querySelector(`#${tableId} tbody`)?.rows[i]?.cells[0];
+      if (cell) {
+        cell.style.height = "auto";
+        if (cell.offsetHeight > maxHeight) maxHeight = cell.offsetHeight;
+      }
+    });
+    if (maxHeight < 65) maxHeight = 65;
+    tables.forEach(tableId => {
+      const cell = document.querySelector(`#${tableId} tbody`)?.rows[i]?.cells[0];
+      if (cell) cell.style.height = maxHeight + "px";
+    });
+  }
+}
 
       function download_excel() {
         const filename = `Siemens Order Codes_${new Date().toISOString().replace(/[:.]/g, '-')}`;
