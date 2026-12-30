@@ -1,15 +1,92 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SieToolsVN</title>
-  
+  <title>SieToolsVN — Siemens Switchgear Selection & Technical Data Tools</title>
+
+  <!-- SEO CƠ BẢN -->
+  <meta name="description" content="SieToolsVN provides free online tools for Siemens switchgear: AI chatbot technical support (Siebot), quick circuit breaker order code selection, and bulk datasheet, 2D/3D CAD, and origin lookup.">
+  <meta name="keywords" content="SieToolsVN, Siemens switchgear, Siebot, ACB, MCCB, MCB, order code selection, Siemens datasheet, DXF, STP, country of origin, technical data">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#000028">
+  <link rel="canonical" href="https://sietoolsvn.com/">
+
+  <!-- OPEN GRAPH (Zalo, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sietoolsvn.com/">
+  <meta property="og:title" content="SieToolsVN — Siemens Switchgear Selection & Technical Data Tools">
+  <meta property="og:description" content="AI technical chatbot, quick circuit breaker code selection, and bulk datasheet/DXF/STP/origin lookup for Siemens switchgear products.">
+  <meta property="og:site_name" content="SieToolsVN">
+
+  <!-- TWITTER CARD -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SieToolsVN — Siemens Switchgear Tools">
+  <meta name="twitter:description" content="AI technical chatbot, quick circuit breaker code selection, and bulk datasheet/DXF/STP/origin lookup for Siemens switchgear products.">
+
   <!-- THẺ META XÁC THỰC ZALO -->
   <meta name="zalo-platform-verification" content="RSQ5SUxnfKq5zQLDvFCJQYxToJV2j1jgCpWs" />
+
+  <!-- STRUCTURED DATA (JSON-LD) CHO GOOGLE INDEX -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "SieToolsVN",
+        "url": "https://sietoolsvn.com/",
+        "description": "Online engineering tools for Siemens switchgear product consultation, quick circuit breaker selection, and bulk technical data retrieval."
+      },
+      {
+        "@type": "ItemList",
+        "name": "SieToolsVN Engineering Tools",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Siebot",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "url": "https://sietoolsvn.com/siebot/",
+              "description": "AI chatbot providing technical consultation and product guidance for Siemens switchgear."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Quick Ref for CB",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Web",
+              "url": "https://sietoolsvn.com/quickrefcb/",
+              "description": "Fast circuit breaker order code selector based on brief equipment specifications."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Quick Technical Data",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Web",
+              "url": "https://sietoolsvn.com/quicktechinfo/",
+              "description": "Bulk technical data lookup by order code, including datasheets, 2D/3D drawings (DXF/STP), and country of origin."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     @import url('https://fonts.googleapis.com/css?family=Comfortaa&display=swap');
-    
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -21,7 +98,10 @@
       text-align: center;
       background-color: #000028;
       margin: 0;
-      padding: 0 20px 20px 20px;
+      padding: 0 20px 30px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* HEADER & DROPDOWN MENU */
@@ -33,6 +113,10 @@
       margin-bottom: 30px;
       border-bottom: 1px solid rgba(0, 230, 220, 0.25);
       position: relative;
+      width: 100%;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .site-name {
@@ -105,50 +189,134 @@
       color: #000000;
     }
 
-    /* ĐỊNH DẠNG RIÊNG CHO NÚT BẤM (KHÔNG BỊ GẠCH CHÂN) */
-    .btn-link {
-      text-decoration: none !important;
-      color: inherit;
-      display: block;
+    /* MAIN CONTAINER */
+    main {
       width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      flex: 1;
     }
+
+    .intro-title {
+      color: #ffffff;
+      font-size: 28px;
+      margin: 10px 0 8px 0;
+    }
+
+    .intro-subtitle {
+      color: #b8d8d6;
+      font-size: 15px;
+      margin: 0 auto 32px auto;
+      max-width: 720px;
+      line-height: 1.6;
+    }
+
+    /* CARD GRID */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .tool-card {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(0, 230, 220, 0.35);
+      border-radius: 10px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      border-color: #00ffba;
+      box-shadow: 0 8px 24px rgba(0, 230, 220, 0.15);
+    }
+
+    .tool-card h2 {
+      color: #00e6dc;
+      font-size: 19px;
+      margin: 0 0 12px 0;
+    }
+
+    .tool-card p {
+      color: #e4f0ef;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 22px 0;
+      flex: 1;
+    }
+
+    /* NÚT BẤM TRONG CARD */
     .button {
       display: flex;
       align-items: center;
       justify-content: center;
       border: none;
-      color: black;
-      border-radius: 5px;
+      color: #000000;
+      border-radius: 6px;
       text-align: center;
-      font-size: 16px;
-      margin: 8px auto;
-      transition-duration: 0.3s;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
       cursor: pointer;
-      width: 50%; 
-      height: 40px;
+      width: 100%;
+      height: 42px;
       background: linear-gradient(to right, #00e6dc 0%, #00ffba 100%);
       font-family: 'Comfortaa', sans-serif;
+      transition: background 0.3s, box-shadow 0.3s;
     }
+
     .button:hover {
       background: linear-gradient(to right, #C5FFEF 0%, #C5FFEF 100%);
+      box-shadow: 0 0 12px rgba(0, 230, 220, 0.45);
     }
-    p {
-      color: white;
+
+    /* FOOTER */
+    footer {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0, 230, 220, 0.2);
     }
-    /* ĐỊNH DẠNG RIÊNG CHO LINK EMAIL (MÀU XANH PETROL) */
+
+    footer p {
+      color: #d6e2e1;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 8px auto;
+      max-width: 850px;
+    }
+
     .support-email {
       color: #00ffb9 !important;
       text-decoration: none;
     }
+
     .support-email:hover {
       text-decoration: underline;
     }
+
+    @media (max-width: 900px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .tool-card {
+        text-align: center;
+      }
+    }
+
     @media (max-width: 768px) {
       .site-name {
         font-size: 20px;
       }
-      .button {
-        width: 90%;
+      .intro-title {
+        font-size: 22px;
       }
     }
   </style>
@@ -158,55 +326,83 @@
   <!-- THANH HEADER -->
   <header class="header">
     <a href="./" class="site-name">SieToolsVN</a>
-    
+
     <div class="dropdown">
-      <button class="dropbtn" id="menuBtn" aria-label="Menu">
-        <!-- Icon Menu 3 gạch ngang (Hamburger) -->
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="dropbtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="myDropdown">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
-      <div class="dropdown-content" id="myDropdown">
+      <nav class="dropdown-content" id="myDropdown" aria-label="Main tools navigation">
         <a href="./siebot/">Chat with Siebot</a>
-        <a href="https://www.sietoolsvn.com/home/qref-for-cb" target="_blank" rel="noopener noreferrer">Quick Ref For CB</a>
-        <a href="https://www.sietoolsvn.com/home/quick-technical-data" target="_blank" rel="noopener noreferrer">Quick Technical Data</a>
-      </div>
+        <a href="./quickrefcb/" target="_blank" rel="noopener noreferrer">Quick Ref For CB</a>
+        <a href="./quicktechinfo/" target="_blank" rel="noopener noreferrer">Quick Technical Data</a>
+      </nav>
     </div>
   </header>
 
   <!-- NỘI DUNG CHÍNH -->
-  <a href="./siebot/" class="btn-link">
-    <button class="button">Chat with Siebot</button>
-  </a>
-  <a href="./quickrefcb" target="_blank" rel="noopener noreferrer" class="btn-link">
-    <button class="button">Quick Ref for CB</button>
-  </a>
-  <a href="./quicktechinfo/" target="_blank" rel="noopener noreferrer" class="btn-link">
-    <button class="button">Quick technical data</button>
-  </a>
-  <p>
-    <span style="display: inline-block; width: 90vw;">For any feedback or recommendation, please contact email:</span> 
-    <a href="mailto:support@sietoolsvn.com" class="support-email">support@sietoolsvn.com</a>
-  </p>
-  
-  <p><span style="display: inline-block; width: 90vw;">This website is not affiliated with, endorsed by, or legally connected to Siemens AG or any of its affiliates. <br>The content presented here is for informational purposes only and does not represent the views, opinions, or official communications of Siemens AG or its affiliates.</span></p>
+  <main>
+    <h1 class="intro-title">Siemens Switchgear Support Tools</h1>
+    <p class="intro-subtitle">
+      Fast, practical web utilities to consult product specifications, select circuit breaker order codes, and retrieve technical documentation in bulk.
+    </p>
+
+    <section class="tools-grid" aria-label="Available tools">
+      <article class="tool-card">
+        <div>
+          <h2>Chat with Siebot</h2>
+          <p>AI chatbot providing technical consultation and product guidance for Siemens switchgear.</p>
+        </div>
+        <a href="./siebot/" class="button">Open Siebot</a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <h2>Quick Ref for CB</h2>
+          <p>Quickly select circuit breaker order codes based on brief equipment descriptions and specifications.</p>
+        </div>
+        <a href="./quickrefcb/" target="_blank" rel="noopener noreferrer" class="button">Open Quick Ref</a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <h2>Quick Technical Data</h2>
+          <p>Retrieve technical data in bulk by order code, including PDF datasheets, 2D/3D drawings (DXF/STP), and country of origin.</p>
+        </div>
+        <a href="./quicktechinfo/" target="_blank" rel="noopener noreferrer" class="button">Open Technical Data</a>
+      </article>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      For any feedback or recommendation, please contact email:
+      <a href="mailto:support@sietoolsvn.com" class="support-email">support@sietoolsvn.com</a>
+    </p>
+    <p>
+      This website is not affiliated with, endorsed by, or legally connected to Siemens AG or any of its affiliates.<br>
+      The content presented here is for informational purposes only and does not represent the views, opinions, or official communications of Siemens AG or its affiliates.
+    </p>
+  </footer>
 
   <script>
     const menuBtn = document.getElementById('menuBtn');
     const myDropdown = document.getElementById('myDropdown');
 
-    // Bật/tắt menu khi bấm vào icon
     menuBtn.addEventListener('click', function(event) {
       event.stopPropagation();
-      myDropdown.classList.toggle('show');
+      const isOpen = myDropdown.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', isOpen);
     });
 
-    // Tự động đóng menu khi bấm ra ngoài
     window.addEventListener('click', function(event) {
       if (!menuBtn.contains(event.target) && !myDropdown.contains(event.target)) {
         myDropdown.classList.remove('show');
+        menuBtn.setAttribute('aria-expanded', 'false');
       }
     });
   </script>
