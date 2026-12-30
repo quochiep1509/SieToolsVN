@@ -40,156 +40,135 @@
 
  /* CSS cho hệ thống bảng chia cột kết quả */
 .tables-container {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr 1.1fr 1.5fr 1.5fr 0.9fr 1.4fr;
   width: 100%;
   margin-top: 20px;
-  padding-left: 1px;
-  overflow-x: hidden; /* Không hiện thanh kéo ngang */
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .column-table {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 0;
-  min-width: 0; /* Bắt buộc để flex co nhỏ dưới nội dung dài */
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.column-table + .column-table {
-  margin-left: -1px;
-}
-
-.column-table thead,
-.column-table tbody {
-  display: table;
   width: 100%;
+  min-width: 0;
   table-layout: fixed;
   border-collapse: collapse;
-}
-
-.column-table thead {
-  flex: 0 0 auto;
-}
-
-.column-table tbody {
-  flex: 1 1 auto;
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .column-table th,
 .column-table td {
-  border: 1px solid #00FFb9;
+  border-top: 1px solid #00FFb9;
+  border-bottom: 1px solid #00FFb9;
+  border-left: 1px solid #00FFb9;
+  border-right: none;
   text-align: center;
   padding: 8px 5px;
   font-size: 12px;
   box-sizing: border-box;
-  overflow-wrap: anywhere; /* Ngắt chữ/mã dài thay vì đẩy tràn bảng */
+  overflow-wrap: anywhere;
   word-break: normal;
   vertical-align: middle;
+}
+
+/* Giữ border ngoài cùng bên phải */
+.column-table:last-child th,
+.column-table:last-child td {
+  border-right: 1px solid #00FFb9;
 }
 
 .column-table th {
   background-color: rgba(0, 230, 220, 0.2);
   color: #00e6dc;
   min-height: 52px;
-  height: auto;
 }
 
 .column-table tbody tr:hover {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Tỉ lệ độ rộng các cột - không khóa min-width lớn */
-#col_input  { flex: 0.9 1 0; min-width: 0; }
-#col_code   { flex: 1.1 1 0; min-width: 0; }
-#col_code2  { flex: 1.1 1 0; min-width: 0; }
-#col_desc   { flex: 1.5 1 0; min-width: 0; }
-#col_desc2  { flex: 1.5 1 0; min-width: 0; }
-#col_price  { flex: 0.9 1 0; min-width: 0; }
-#col_remark { flex: 1.4 1 0; min-width: 0; }
+/* Style cho bảng Input & Options phía trên */
+.options-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: none;
+}
 
-      /* Style cho bảng Input & Options phía trên */
-      .options-table { 
-        width: 100%;
-        border-collapse: collapse; 
-        background: none;
-      }
-      
-      .options-table td {
-        border: none;
-        text-align: left;
-        background: none;
-        height: auto;
-        padding: 5px;
-      }
+.options-table td {
+  border: none;
+  text-align: left;
+  background: none;
+  height: auto;
+  padding: 5px;
+}
 
-      .row-border td {
-        border-bottom: 1px solid rgba(0, 230, 220, 0.3);
-        padding: 12px 5px;
-      }
+.row-border td {
+  border-bottom: 1px solid rgba(0, 230, 220, 0.3);
+  padding: 12px 5px;
+}
 
-      .option-group-title { 
-        color: #00e6dc; 
-        font-weight: bold; 
-        width: 140px;
-      }
+.option-group-title {
+  color: #00e6dc;
+  font-weight: bold;
+  width: 140px;
+}
 
-      details {
-        background: rgba(255, 255, 255, 0.1);
-        padding: 10px;
-        border-radius: 5px;
-        cursor: pointer;
-        margin-bottom: 20px;
-      }
+details {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
 
-      summary { font-weight: bold; color: #00ffba; }
+summary { font-weight: bold; color: #00ffba; }
 
-      button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: none;
-        color: black;
-        border-radius: 5px;
-        padding: 0 20px;
-        font-size: 14px;
-        transition-duration: 0.4s;
-        cursor: pointer;
-        height: 38px;
-        background: linear-gradient(to right, #00e6dc 0%, #00ffba 100%);
-        font-family: 'Comfortaa', sans-serif;
-        margin: 10px 0;
-      }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  color: black;
+  border-radius: 5px;
+  padding: 0 20px;
+  font-size: 14px;
+  transition-duration: 0.4s;
+  cursor: pointer;
+  height: 38px;
+  background: linear-gradient(to right, #00e6dc 0%, #00ffba 100%);
+  font-family: 'Comfortaa', sans-serif;
+  margin: 10px 0;
+}
 
-      button:hover {
-        background: linear-gradient(to right, #C5FFEF 0%, #C5FFEF 100%);
-        box-shadow: 0 0 10px rgba(0, 230, 220, 0.5);
-      }
+button:hover {
+  background: linear-gradient(to right, #C5FFEF 0%, #C5FFEF 100%);
+  box-shadow: 0 0 10px rgba(0, 230, 220, 0.5);
+}
 
-      button:disabled {
-        background: #8F9896;
-        color: #616765;
-        cursor: not-allowed;
-      }
+button:disabled {
+  background: #8F9896;
+  color: #616765;
+  cursor: not-allowed;
+}
 
-      input[type="checkbox"], input[type="radio"] {
-        accent-color: #00ffba;
-        margin-right: 5px;
-        cursor: pointer;
-      }
+input[type="checkbox"], input[type="radio"] {
+  accent-color: #00ffba;
+  margin-right: 5px;
+  cursor: pointer;
+}
 
-      label {
-        margin-right: 15px;
-        cursor: pointer;
-        font-size: 13px;
-      }
+label {
+  margin-right: 15px;
+  cursor: pointer;
+  font-size: 13px;
+}
 
-      .result-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 30px;
-      }
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+}
     </style>
   </head>
   <body>
