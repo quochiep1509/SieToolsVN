@@ -28,7 +28,6 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        /* Thu nhỏ padding dọc xuống 8px */
         padding: 8px 16px;
         width: 100%;
         max-width: 1100px;
@@ -36,7 +35,6 @@
         margin-right: auto;
         font-family: 'Comfortaa', sans-serif;
         box-sizing: border-box;
-        /* Cố định kích thước không đổi khi zoom */
         zoom: 1;
       }
       .site-header .brand {
@@ -55,7 +53,6 @@
         border: 1px solid #00e6dc;
         border-radius: 4px;
         color: #00e6dc;
-        /* Thu nhỏ nút icon menu */
         padding: 4px 6px;
         cursor: pointer;
         display: inline-flex;
@@ -79,8 +76,8 @@
         right: 0;
         top: calc(100% + 6px);
         background-color: #08083a;
-        /* Giảm kích thước dropdown menu xuống còn ~1/2 (min-width nhỏ hơn, padding gọn hơn) */
-        min-width: 130px;
+        /* Tăng min-width lên để đủ chỗ cho chuỗi dài nhất */
+        min-width: 180px;
         border: 1px solid #00e6dc;
         border-radius: 5px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
@@ -93,11 +90,12 @@
       }
       .site-header .dropdown-menu a {
         color: #ffffff;
-        /* Thu nhỏ padding trong các mục chọn */
-        padding: 6px 10px;
+        padding: 6px 12px;
         text-decoration: none;
         display: block;
         font-size: 12px;
+        /* Ngăn chữ bị ngắt dòng */
+        white-space: nowrap; 
         border-bottom: 1px solid rgba(0, 230, 220, 0.15);
       }
       .site-header .dropdown-menu a:last-child {
