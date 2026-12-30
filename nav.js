@@ -17,23 +17,31 @@
     const style = document.createElement("style");
     style.id = "shared-nav-style";
     style.textContent = `
+      .site-header-wrapper {
+        width: 100%;
+        background-color: transparent;
+        border-bottom: 1px solid rgba(0, 230, 220, 0.25);
+        margin-bottom: 24px;
+        box-sizing: border-box;
+      }
       .site-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 16px 0;
-        margin-bottom: 24px;
-        border-bottom: 1px solid rgba(0, 230, 220, 0.25);
-        position: relative;
+        /* Thu nhỏ padding dọc xuống 8px */
+        padding: 8px 16px;
         width: 100%;
         max-width: 1100px;
         margin-left: auto;
         margin-right: auto;
         font-family: 'Comfortaa', sans-serif;
+        box-sizing: border-box;
+        /* Cố định kích thước không đổi khi zoom */
+        zoom: 1;
       }
       .site-header .brand {
         color: #ffffff;
-        font-size: 22px;
+        font-size: 18px;
         font-weight: bold;
         text-decoration: none;
         letter-spacing: 0.5px;
@@ -45,15 +53,20 @@
       .site-header .dropbtn {
         background: transparent;
         border: 1px solid #00e6dc;
-        border-radius: 5px;
+        border-radius: 4px;
         color: #00e6dc;
-        padding: 8px 10px;
+        /* Thu nhỏ nút icon menu */
+        padding: 4px 6px;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         height: auto;
         margin: 0;
+      }
+      .site-header .dropbtn svg {
+        width: 18px;
+        height: 18px;
       }
       .site-header .dropbtn:hover,
       .site-header .dropbtn:focus {
@@ -64,12 +77,13 @@
         display: none;
         position: absolute;
         right: 0;
-        top: calc(100% + 8px);
+        top: calc(100% + 6px);
         background-color: #08083a;
-        min-width: 230px;
+        /* Giảm kích thước dropdown menu xuống còn ~1/2 (min-width nhỏ hơn, padding gọn hơn) */
+        min-width: 130px;
         border: 1px solid #00e6dc;
-        border-radius: 6px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        border-radius: 5px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
         z-index: 2000;
         text-align: left;
         overflow: hidden;
@@ -79,10 +93,11 @@
       }
       .site-header .dropdown-menu a {
         color: #ffffff;
-        padding: 12px 16px;
+        /* Thu nhỏ padding trong các mục chọn */
+        padding: 6px 10px;
         text-decoration: none;
         display: block;
-        font-size: 14px;
+        font-size: 12px;
         border-bottom: 1px solid rgba(0, 230, 220, 0.15);
       }
       .site-header .dropdown-menu a:last-child {
@@ -99,6 +114,10 @@
 
   // 2. Render header vào placeholder (hoặc chèn đầu <body> nếu chưa có)
   const mount = document.getElementById("site-header-mount");
+  
+  const wrapper = document.createElement("div");
+  wrapper.className = "site-header-wrapper";
+
   const header = document.createElement("header");
   header.className = "site-header";
 
@@ -113,7 +132,7 @@
     <a href="${baseUrl}" class="brand">SieToolsVN</a>
     <div class="dropdown">
       <button type="button" class="dropbtn" id="sharedMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="sharedDropdownMenu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -125,10 +144,12 @@
     </div>
   `;
 
+  wrapper.appendChild(header);
+
   if (mount) {
-    mount.replaceWith(header);
+    mount.replaceWith(wrapper);
   } else {
-    document.body.prepend(header);
+    document.body.prepend(wrapper);
   }
 
   // 3. Sự kiện bật/tắt
