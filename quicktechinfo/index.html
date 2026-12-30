@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Technical Data</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GZBQWMP0G3"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GZBQWMP0G3');
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3149256994793879" crossorigin="anonymous"></script>
+
+    <base target="_top">
+    <style>
+      @import url('https://fonts.googleapis.com/css?family=Comfortaa&display=swap');
+      
+      a { color: #00e6dc; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      body {
+        background-color: #000028;
+        margin: 20px;
+        font-family: 'Comfortaa', sans-serif;
+        color: white;
+        line-height: 1.5;
+      }
+
+      textarea {
+        font-family: 'Comfortaa', sans-serif;
+        width: 100%;
+        max-width: 600px;
+        border-radius: 5px;
+        padding: 10px;
+        background-color: #f0f0f0;
+      }
+
+      /* Layout container: Chiếm 100% bề ngang */
+      .tables-container {
+        display: flex;
+        width: 100%; 
+        margin-top: 20px;
+        padding-left: 2px; /* Chống mất biên trái */
+      }
+
+      table {
+        border-collapse: collapse;
+        background-color: rgba(255, 255, 255, 0.05);
+        flex-grow: 1;
+      }
+
+      /* Chỉ áp dụng margin âm từ bảng thứ 2 trở đi */
+      table + table {
+        margin-left: -1px;
+      }
+
+      #table_no { flex-grow: 0.2; min-width: 50px; }
+      #table_ref { flex-grow: 2; min-width: 200px; }
+      #list_price, #table_datasheet, #table_dxf, #table_stp, #table_origin { flex-grow: 1; min-width: 120px; }
+
+      th, td {
+        border: 1px solid #00FFb9;
+        text-align: center;
+        padding: 12px 8px;
+        height: 50px; 
+        box-sizing: border-box;
+        word-break: break-all;
+      }
+
+      th {
+        background-color: rgba(0, 230, 220, 0.2);
+        color: #00e6dc;
+        height: 60px;
+      }
+
+      tr:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 30px;
+      }
+
+      button {
+        align-items: center;
+        justify-content: center;
+        border: none;
+        color: black;
+        border-radius: 5px;
+        padding: 0 20px;
+        font-size: 14px;
+        transition-duration: 0.4s;
+        cursor: pointer;
+        height: 35px;
+        background: linear-gradient(to right, #00e6dc 0%, #00ffba 100%);
+        font-family: 'Comfortaa', sans-serif;
+      }
+
+      button:hover {
+        background: linear-gradient(to right, #C5FFEF 0%, #C5FFEF 100%);
+        box-shadow: 0 0 10px rgba(0, 230, 220, 0.5);
+      }
+
+      button:disabled {
+        background: #8F9896;
+        color: #616765;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Quick Technical Data</h1>
+    <h3>Input reference code below. One item per line.</h3>
+    
+    <p>Input</p>
+    <textarea id="input" rows="5" placeholder="Ví dụ: 3WJ..."></textarea>
+    <br><br>
+    
+    <button id="submit_btn" onclick="submit()">Submit</button> 
+
+    <div class="header-container">
+      <h1>Result</h1>
+      <div>
+        <button onclick="download_excel()">Download Excel</button>
+        <button onclick="download_all()">Download all PDF</button> 
+      </div>
+    </div>
+    <em>For ACB mlfbs with "-Z" options, system may take up to 5 minutes to generate PDF datasheet for download. please wait.</em>
+    <br>
+    <em>ACB 3WT do not have 2D drawing. Can download STP and then extract 2D drawing.</em>
+    <div class="tables-container">
+      <table id="table_no">
+        <thead><tr><th>No.</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      
+      <table id="table_ref">
+        <thead><tr><th>Input Reference Code</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <table id="table_datasheet">
+        <thead><tr><th>Datasheet</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      
+      <table id="table_dxf">
+        <thead><tr><th>Link DXF</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      
+      <table id="table_stp">
+        <thead><tr><th>Link STP</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <table id="table_origin">
+        <thead><tr><th>Origin</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <script>
+      const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxdTHt1bczAfBM8YjHRoWDBszZqwKRVFz193Nv-5aqinoEV79Il3v9271RVRmWV2Qdo/exec";
+      var global_link_list = [];
+
+      function download_all() {
+        if (global_link_list.length === 0) {
+          alert("No links to download!");
+          return;
+        }
+        global_link_list.forEach(function(url) {
+          var link = document.createElement('a');
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        });
+      }
+
+      async function postToGas(payload) {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (err) {
+          throw new Error("Invalid JSON from GAS: " + text.slice(0, 200));
+        }
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || ("HTTP " + res.status));
+        }
+        return data.result;
+      }
+
+      async function submit() {
+        var btn = document.getElementById("submit_btn");
+        var inputStr = document.getElementById('input').value;
+        
+        var bodies = {
+          no: document.querySelector("#table_no tbody"),
+          ref: document.querySelector("#table_ref tbody"),
+          data: document.querySelector("#table_datasheet tbody"),
+          dxf: document.querySelector("#table_dxf tbody"),
+          stp: document.querySelector("#table_stp tbody"),
+          origin: document.querySelector("#table_origin tbody")
+        };
+        
+        var refCodeArr = inputStr.split("\n").filter(line => line.trim() !== "");
+        
+        if (refCodeArr.length === 0) {
+          alert("Please enter at least one code.");
+          return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "Processing...";
+        btn.style.opacity = "0.6";
+
+        try {
+          const dataServer = await postToGas({
+            action: "fetchData",
+            input: inputStr
+          });
+
+          // 1. Xóa nội dung cũ
+          Object.values(bodies).forEach(b => { if(b) b.innerHTML = ""; });
+          global_link_list = [];
+          let datasheetLink = "";
+
+          // 2. Duyệt mảng dữ liệu từ server
+          (dataServer || []).forEach(function(item, i) {
+            let rawCode = refCodeArr[i] || "";
+            let match = rawCode.match(/(.*?-Z)(.*)/i);
+
+            if (match) {
+              let baseCode = match[1].trim();
+              let remaining = match[2].trim();
+              let options = remaining.split(/[ \+]+/).filter(Boolean);
+              options.sort();
+              let formattedCode = baseCode + " " + options.join('+');
+              let encodedMLFB = encodeURIComponent(formattedCode)
+                .replace(/\+/g, '%2b')
+                .replace(/%20/g, '%20');
+
+              datasheetLink = "https://mall.industry.siemens.com/mall/en/vn/Catalog/DatasheetDownload?downloadUrl=teddatasheet%2F%3Fformat%3DPDF%26caller%3DMall%26mlfbs%3D" + encodedMLFB + "%26language%3Den";
+              global_link_list.push(datasheetLink);
+            } else {
+              let cleanBase = rawCode.trim().replace(/\s+/g, '');
+              datasheetLink = "https://mall.industry.siemens.com/mall/en/vn/Catalog/DatasheetDownload?downloadUrl=teddatasheet%2F%3Fformat%3DPDF%26caller%3DMall%26mlfbs%3D" + cleanBase + "%26language%3Den";
+              global_link_list.push(datasheetLink);
+            }
+
+            let productInfo = (item && item.productInfo) || {};
+            let engineering = (item && item.engineering) || {};
+
+            bodies.no.insertRow(-1).insertCell(0).innerText = i + 1;
+            bodies.ref.insertRow(-1).insertCell(0).innerText = rawCode;
+
+            let cleanCode = rawCode ? rawCode.trim() : "";
+            let originValue = (cleanCode && cleanCode.startsWith("3WA1"))
+              ? "China (CN)"
+              : (productInfo.countryOfOrigin || "-");
+            bodies.origin.insertRow(-1).insertCell(0).innerText = originValue;
+
+            bodies.data.insertRow(-1).insertCell(0).innerHTML = `<a href="${datasheetLink}" target="_blank" rel="noopener noreferrer">PDF</a>`;
+
+            let dxfUrl = engineering.dxf;
+            bodies.dxf.insertRow(-1).insertCell(0).innerHTML = isValidUrl(dxfUrl)
+              ? `<a href="${dxfUrl}" target="_blank" rel="noopener noreferrer">DXF</a>` : "-";
+
+            let stpUrl = engineering.stp;
+            bodies.stp.insertRow(-1).insertCell(0).innerHTML = isValidUrl(stpUrl)
+              ? `<a href="${stpUrl}" target="_blank" rel="noopener noreferrer">STP</a>` : "-";
+          });
+
+          setTimeout(syncRowHeights, 100);
+        } catch (err) {
+          alert("Server Error: " + (err && err.message ? err.message : err));
+        } finally {
+          btn.disabled = false;
+          btn.innerText = "Submit";
+          btn.style.opacity = "1";
+        }
+      }
+
+      function isValidUrl(url) {
+        if (!url) return false;
+        const isNotFound = url.includes("Not%20Found") || url.includes("Not Found");
+        return !isNotFound;
+      }
+
+      function syncRowHeights() {
+        const tables = ["table_no", "table_ref", "table_datasheet", "table_dxf", "table_stp", "table_origin"];
+        const firstBody = document.querySelector(`#${tables[0]} tbody`);
+        if (!firstBody) return;
+        const rowsCount = firstBody.rows.length;
+
+        for (let i = 0; i < rowsCount; i++) {
+          let maxHeight = 0;
+
+          tables.forEach(tableId => {
+            const cell = document.querySelector(`#${tableId} tbody`).rows[i].cells[0];
+            cell.style.height = 'auto';
+          });
+
+          tables.forEach(tableId => {
+            const cell = document.querySelector(`#${tableId} tbody`).rows[i].cells[0];
+            const cellHeight = cell.offsetHeight;
+            if (cellHeight > maxHeight) {
+              maxHeight = cellHeight;
+            }
+          });
+
+          tables.forEach(tableId => {
+            const cell = document.querySelector(`#${tableId} tbody`).rows[i].cells[0];
+            cell.style.height = maxHeight + "px";
+          });
+        }
+      }
+
+      function formatTimestamp(date) {
+        const pad = (n) => String(n).padStart(2, "0");
+        return (
+          date.getFullYear() + "-" +
+          pad(date.getMonth() + 1) + "-" +
+          pad(date.getDate()) + "_" +
+          pad(date.getHours()) + "-" +
+          pad(date.getMinutes())
+        );
+      }
+
+      function download_excel() {
+        const now = new Date();
+        const timestamp = formatTimestamp(now);
+        const filename = `Siemens Products Data_${timestamp}`;
+
+        const workbook = XLSX.utils.book_new();
+        const tables = document.querySelectorAll('.tables-container table');
+
+        if (tables.length === 0 || tables[0].rows.length <= 1) {
+          alert("No data available to download. Please submit a code first.");
+          return;
+        }
+
+        let combinedData = [];
+        const rowCount = tables[0].rows.length;
+
+        for (let i = 0; i < rowCount; i++) {
+          let rowData = [];
+          tables.forEach(table => {
+            const cell = table.rows[i].cells[0];
+            const link = cell.querySelector('a');
+            rowData.push(link ? link.href : cell.innerText);
+          });
+          combinedData.push(rowData);
+        }
+
+        const worksheet = XLSX.utils.aoa_to_sheet(combinedData);
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Results");
+        XLSX.writeFile(workbook, `${filename}.xlsx`);
+      }
+    </script>
+  </body>
+</html>
